@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Generator pomysłów</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: #172033;
+      background: #f3f5fa;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main {
+      width: min(720px, calc(100% - 32px));
+      margin: 56px auto;
+      padding: 32px;
+      background: white;
+      border: 1px solid #e3e7ef;
+      border-radius: 18px;
+      box-shadow: 0 12px 36px #17203312;
+    }
+    h1 { margin: 0 0 8px; font-size: clamp(1.7rem, 5vw, 2.4rem); }
+    p { line-height: 1.6; color: #586174; }
+    label { display: block; margin: 22px 0 8px; font-weight: 650; }
+    textarea, select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #cbd2df;
+      border-radius: 10px;
+      font: inherit;
+      background: #fff;
+    }
+    textarea { min-height: 120px; resize: vertical; }
+    button {
+      margin-top: 16px;
+      padding: 12px 18px;
+      border: 0;
+      border-radius: 10px;
+      background: #3458db;
+      color: white;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:hover { background: #2647c4; }
+    #wynik {
+      min-height: 90px;
+      margin-top: 22px;
+      padding: 18px;
+      border-radius: 10px;
+      background: #f3f5fa;
+      white-space: pre-wrap;
+      line-height: 1.6;
+    }
+    .uwaga { font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Generator pomysłów</h1>
+    <p>Wpisz temat, wybierz rodzaj treści i kliknij przycisk.</p>
+
+    <label for="temat">Temat</label>
+    <textarea id="temat" placeholder="Np. pomysł na prezent dla miłośnika kawy"></textarea>
+
+    <label for="rodzaj">Rodzaj treści</label>
+    <select id="rodzaj">
+      <option value="pomysły">Pomysły</option>
+      <option value="post">Post do mediów społecznościowych</option>
+      <option value="plan">Krótki plan działania</option>
+      <option value="hasła">Hasła reklamowe</option>
+    </select>
+
+    <button id="generuj">Generuj</button>
+    <div id="wynik" aria-live="polite">Wynik pojawi się tutaj.</div>
+    <p class="uwaga">To wersja demonstracyjna — nie łączy się z usługą AI.</p>
+  </main>
+
+  <script>
+    const temat = document.querySelector("#temat");
+    const rodzaj = document.querySelector("#rodzaj");
+    const wynik = document.querySelector("#wynik");
+
+    document.querySelector("#generuj").addEventListener("click", () => {
+      const tekst = temat.value.trim();
+
+      if (!tekst) {
+        wynik.textContent = "Najpierw wpisz temat.";
+        temat.focus();
+        return;
+      }
+
+      const tresci = {
+        "pomysły": [
+          `Przygotuj prosty, praktyczny pomysł związany z tematem: ${tekst}.`,
+          `Wymyśl oryginalną i niedrogą wersję tematu: ${tekst}.`,
+          `Zaproponuj, jak przedstawić temat „${tekst}” w ciekawy sposób.`
+        ],
+        "post": [
+          `☕ Masz pomysł na coś wyjątkowego? ${tekst} może być świetnym początkiem. Podziel się tym z kimś, kto też to doceni!`,
+          `Mała inspiracja na dziś: ${tekst}. Co o tym myślisz?`,
+          `Szukasz inspiracji? Sprawdź ten pomysł: ${tekst}. Zapisz, żeby wrócić do niego później!`
+        ],
+        "plan": [
+          `Plan działania — ${tekst}\n1. Określ cel.\n2. Zbierz potrzebne materiały.\n3. Wybierz pierwszy mały krok.\n4. Sprawdź rezultat i popraw plan.`,
+          `Szybki plan — ${tekst}\n1. Przygotowanie\n2. Realizacja najważniejszego zadania\n3. Krótka kontrola efektów\n4. Kolejny krok`,
+          `Zacznij od tematu „${tekst}”:\n1. Zapisz, co chcesz osiągnąć.\n2. Podziel zadanie na małe części.\n3. Zrób pierwszą część.\n4. Oceń postęp.`
+        ],
+        "hasła": [
+          `„${tekst} — prosty pomysł, który robi różnicę.”`,
+          `„Odkryj nowy sposób na: ${tekst}.”`,
+          `„${tekst}. Dobry wybór zaczyna się właśnie tutaj.”`
+        ]
+      };
+
+      const opcje = tresci[rodzaj.value];
+      wynik.textContent = opcje[Math.floor(Math.random() * opcje.length)];
+    });
+  </script>
+</body>
+</html>
